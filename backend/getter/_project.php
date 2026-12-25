@@ -10,6 +10,9 @@ function get_project_by_id(int $id): array {
     $video_id = carbon_get_post_meta($id, 'video');
     $video = $video_id ? get_media_by_id($video_id) : false;
 
+    // Sekunde, die als Standbild gezeigt wird
+    $standbild = (float) carbon_get_post_meta($id, 'standbild') ?: 0.1;
+
     $bereich_title = carbon_get_post_meta($id, 'bereich_title');
     $behind_title = carbon_get_post_meta($id, 'behind_title');
     $text_story = carbon_get_post_meta($id, 'text_story');
@@ -21,6 +24,7 @@ function get_project_by_id(int $id): array {
         'title' => $title,
         'image' => $image,
         'video' => $video, 
+        'standbild' => $standbild,
         'bereich_title' => $bereich_title,
         'behind_title' => $behind_title,
         'text_story' => $text_story,

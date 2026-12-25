@@ -32,9 +32,6 @@
     --fs-m: clamp(20px, 2.35vw, 30px);          /* 30px */
     --fs-text: clamp(17px, 1.95vw, 25px);       /* 25px Projekttext */
     --fs-s: clamp(14px, 1.56vw, 20px);          /* 20px */
-
-    /* Gelber Verlauf: Breite der weichen «Säule» in der Mitte */
-    --glow-width: 42%;
 }
 
 body {
@@ -47,42 +44,7 @@ body {
     line-height: 1.5;
     letter-spacing: var(--tracking);
 
-    /* Gelber Verlauf: weiche «Säule» in der Mitte + grosser Schein unten (Figma: Background blur / Ellipse 8) */
     background-color: var(--color-background);
-    background-image:
-        radial-gradient(
-            ellipse var(--glow-width) 46% at 50% 52%,
-            rgba(228, 242, 39, 0.85) 0%,
-            rgba(228, 242, 39, 0.55) 30%,
-            rgba(228, 242, 39, 0.2) 65%,
-            rgba(228, 242, 39, 0) 100%
-        ),
-        radial-gradient(
-            ellipse 80% 24% at 50% 100%,
-            rgba(228, 242, 39, 1) 0%,
-            rgba(228, 242, 39, 0.55) 45%,
-            rgba(228, 242, 39, 0) 100%
-        );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-}
-
-/* Projektseite: Verlauf zieht sich bis ganz nach oben, auch hinter Header und Video (Figma) */
-body.single-project {
-    background-image:
-        radial-gradient(
-            ellipse var(--glow-width) 66% at 50% 30%,
-            rgba(228, 242, 39, 0.85) 0%,
-            rgba(228, 242, 39, 0.55) 30%,
-            rgba(228, 242, 39, 0.2) 65%,
-            rgba(228, 242, 39, 0) 100%
-        ),
-        radial-gradient(
-            ellipse 80% 28% at 50% 100%,
-            rgba(228, 242, 39, 1) 0%,
-            rgba(228, 242, 39, 0.55) 45%,
-            rgba(228, 242, 39, 0) 100%
-        );
 }
 
 a {
@@ -125,8 +87,10 @@ video {
 }
 
 [data-layout="header"] .logo {
-    height: clamp(28px, 3.3vw, 42px);   /* Figma: 185 × 42 */
+    height: clamp(33px, 3.9vw, 50px);
     width: auto;
+    object-fit: contain;   /* Handy: Logo wird nicht gestaucht */
+    object-position: left;
 }
 
 [data-layout="header"] .nav {
@@ -510,7 +474,7 @@ video {
 }
 
 [data-layout="footer"] .logo2 {
-    height: clamp(24px, 2.6vw, 33px);   /* Figma: 150 × 33 */
+    height: clamp(30px, 3.3vw, 42px);
     width: auto;
     margin-bottom: 4px;
 }
@@ -648,10 +612,6 @@ video {
 }
 
 @media (max-width: 768px) {
-    :root {
-        --glow-width: 65%;
-    }
-
     /* Header: Logo links, Navigation rechts */
     [data-layout="header"] {
         grid-template-columns: auto 1fr;

@@ -58,6 +58,7 @@ function initProjectPlayer() {
         button.addEventListener('click', () => {
             player.classList.add('is-playing');
             video.controls = true;
+            video.currentTime = 0; // Standbild liegt mitten im Video, abspielen von Anfang an
             video.play().catch(() => {});
         });
 

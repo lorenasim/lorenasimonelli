@@ -6,11 +6,10 @@ $behind_title = $project['behind_title'] ?: 'Behind the project.';
 <main data-page="project">
     <section class="project-hero">
         <?php if ($project['video'] && !empty($project['video']['src'])) : ?>
-            <!-- Video: zuerst Vorschaubild mit Play-Button, beim Klick startet das Video mit Ton -->
+            <!-- Video: zuerst Standbild mit Play-Button, beim Klick startet das Video mit Ton -->
             <div class="project-player" data-player>
-                <video class="hero-media" preload="metadata" playsinline
-                    <?php if ($project['image']) : ?>poster="<?= esc_url($project['image']['src']) ?>"<?php endif; ?>>
-                    <source src="<?= esc_url($project['video']['src']) ?>" type="video/mp4">
+                <video class="hero-media" preload="metadata" playsinline>
+                    <source src="<?= esc_url($project['video']['src']) ?>#t=<?= $project['standbild'] ?>" type="video/mp4">
                 </video>
                 <button class="play-button" type="button" aria-label="Video abspielen">
                     <span aria-hidden="true"></span>

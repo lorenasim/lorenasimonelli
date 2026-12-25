@@ -13,3 +13,10 @@ add_action('carbon_fields_register_fields', function () {
     require_once __DIR__ . '/_modules.php';
     require_once __DIR__ . '/_project.php';
 });
+
+// -> Script für die Standbild-Auswahl, nur beim Bearbeiten von Projekten
+add_action('admin_enqueue_scripts', function () {
+    if (get_current_screen()->id === 'project') {
+        wp_enqueue_script('standbild', get_template_directory_uri() . '/backend/scripts/standbild.js', [], false, true);
+    }
+});
