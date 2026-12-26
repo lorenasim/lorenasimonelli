@@ -1,6 +1,5 @@
 <?php 
 $project = get_project_by_id(get_the_ID());
-$behind_title = $project['behind_title'] ?: 'Behind the project.';
 ?>
 
 <main data-page="project">
@@ -41,7 +40,7 @@ $behind_title = $project['behind_title'] ?: 'Behind the project.';
 
     <span class="divider" aria-hidden="true"></span>
 
-    <h2 class="behind-title"><?= $behind_title ?></h2>
+    <h2 class="behind-title">Behind the project.</h2>
 
     <div class="project-content">
         <?php if ($project['text_story']) : ?>

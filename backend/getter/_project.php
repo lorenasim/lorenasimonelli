@@ -14,7 +14,6 @@ function get_project_by_id(int $id): array {
     $standbild = (float) carbon_get_post_meta($id, 'standbild') ?: 0.1;
 
     $bereich_title = carbon_get_post_meta($id, 'bereich_title');
-    $behind_title = carbon_get_post_meta($id, 'behind_title');
     $text_story = carbon_get_post_meta($id, 'text_story');
     $credits = carbon_get_post_meta($id, 'credits') ?: [];
     $galerie = array_map(function ($image_id) {
@@ -29,7 +28,6 @@ function get_project_by_id(int $id): array {
         'video' => $video, 
         'standbild' => $standbild,
         'bereich_title' => $bereich_title,
-        'behind_title' => $behind_title,
         'text_story' => $text_story,
         'credits' => $credits,
         'galerie' => $galerie,

@@ -28,9 +28,6 @@ Container::make('post_meta', 'Projekt')
         Field::make('text', 'bereich_title', 'Bereich')
             ->set_required(),
 
-        Field::make('text', 'behind_title', 'Titel Behind the project')
-            ->set_required(),
-
         Field::make('rich_text', 'text_story', 'Text Story')
             ->set_required(),
 
