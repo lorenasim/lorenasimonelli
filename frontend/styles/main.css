@@ -455,6 +455,10 @@ video {
     margin: 0;
 }
 
+.single-project [data-layout="footer"] .footer-bottom {
+    margin-top: clamp(88px, 14vw, 200px);
+}
+
 /* Galerie: immer zwei gleich grosse Bilder nebeneinander */
 [data-page="project"] .project-gallery {
     display: grid;
