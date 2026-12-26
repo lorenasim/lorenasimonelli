@@ -463,6 +463,14 @@ video {
     min-height: clamp(560px, 65vw, 832px);
     padding: clamp(60px, 9vw, 120px) var(--gap-around) clamp(24px, 2.9vw, 37px);
     line-height: 1.5;
+
+    /* Gelber Verlauf nur beim Kontakt */
+    background-image: radial-gradient(
+        ellipse 80% 100% at 50% 100%,
+        rgba(228, 242, 39, 1) 0%,
+        rgba(228, 242, 39, 0.55) 45%,
+        rgba(228, 242, 39, 0) 100%
+    );
 }
 
 [data-layout="footer"] .footer-center {
