@@ -16,7 +16,10 @@ function get_project_by_id(int $id): array {
     $bereich_title = carbon_get_post_meta($id, 'bereich_title');
     $behind_title = carbon_get_post_meta($id, 'behind_title');
     $text_story = carbon_get_post_meta($id, 'text_story');
-    $text_people = carbon_get_post_meta($id, 'text_people');
+    $credits = carbon_get_post_meta($id, 'credits') ?: [];
+    $galerie = array_map(function ($image_id) {
+        return get_media_by_id($image_id, 'large');
+    }, carbon_get_post_meta($id, 'galerie') ?: []);
     $link = get_permalink($id);
     
     //return data
@@ -28,7 +31,8 @@ function get_project_by_id(int $id): array {
         'bereich_title' => $bereich_title,
         'behind_title' => $behind_title,
         'text_story' => $text_story,
-        'text_people' => $text_people,
+        'credits' => $credits,
+        'galerie' => $galerie,
         'link' => $link
     ];
 }

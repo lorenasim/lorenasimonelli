@@ -21,7 +21,7 @@
     src: url("../assets/fonts/Poppins-Italic.woff2") format("woff2");
 }
 
-/* SemiBold Italic (600) – «Behind the project.», «Story.», «People.» */
+/* SemiBold Italic (600) – «Behind the project.», «Story.» */
 @font-face {
     font-family: "Poppins";
     font-style: italic;

@@ -4,6 +4,25 @@ $behind_title = $project['behind_title'] ?: 'Behind the project.';
 ?>
 
 <main data-page="project">
+    <!-- Titel links, Credits rechts -->
+    <div class="project-head">
+        <div>
+            <h1 class="title"><?= with_dot($project['title']) ?></h1>
+            <p class="bereich_title"><?= $project['bereich_title'] ?></p>
+        </div>
+
+        <?php if ($project['credits']) : ?>
+            <dl class="credits">
+                <?php foreach ($project['credits'] as $credit) : ?>
+                    <div class="credit">
+                        <dt><?= $credit['rolle'] ?></dt>
+                        <dd><?= $credit['person'] ?></dd>
+                    </div>
+                <?php endforeach; ?>
+            </dl>
+        <?php endif; ?>
+    </div>
+
     <section class="project-hero">
         <?php if ($project['video'] && !empty($project['video']['src'])) : ?>
             <!-- Video: zuerst Standbild mit Play-Button, beim Klick startet das Video mit Ton -->
@@ -20,11 +39,6 @@ $behind_title = $project['behind_title'] ?: 'Behind the project.';
         <?php endif; ?>
     </section>
 
-    <div class="project-head">
-        <h1 class="title"><?= with_dot($project['title']) ?></h1>
-        <p class="bereich_title"><?= $project['bereich_title'] ?></p>
-    </div>
-
     <span class="divider" aria-hidden="true"></span>
 
     <h2 class="behind-title"><?= $behind_title ?></h2>
@@ -36,12 +50,13 @@ $behind_title = $project['behind_title'] ?: 'Behind the project.';
                 <?= wpautop($project['text_story']) ?>
             </div>
         <?php endif; ?>
-
-        <?php if ($project['text_people']) : ?>
-            <div class="block block--people">
-                <h3>People.</h3>
-                <?= wpautop($project['text_people']) ?>
-            </div>
-        <?php endif; ?>
     </div>
+
+    <?php if ($project['galerie']) : ?>
+        <div class="project-gallery">
+            <?php foreach ($project['galerie'] as $image) : ?>
+                <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>">
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </main>

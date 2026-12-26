@@ -14,7 +14,7 @@ Container::make('post_meta', 'Projekt')
         // Standbild: Video im Backend anhalten, die Sekunde wird übernommen (backend/scripts/standbild.js)
         Field::make('html', 'standbild_auswahl')
             ->set_html('<button type="button" class="button" id="standbild-button">Standbild auswählen</button>
-                <video id="standbild-video" controls muted hidden style="max-width: 500px; margin-top: 10px;"></video>'),
+                <video id="standbild-video" controls muted style="display: none; max-width: 500px; margin-top: 10px;"></video>'),
 
         Field::make('text', 'standbild', 'Standbild bei Sekunde')
             ->set_attribute('type', 'number')
@@ -34,6 +34,14 @@ Container::make('post_meta', 'Projekt')
         Field::make('rich_text', 'text_story', 'Text Story')
             ->set_required(),
 
-        Field::make('rich_text', 'text_people', 'Text People')
-            ->set_required(),
+        // Wer hat welche Rolle übernommen (Tabelle neben dem Titel)
+        Field::make('complex', 'credits', 'Credits')
+            ->add_fields([
+                Field::make('text', 'rolle', 'Rolle')->set_required()->set_width(50),
+                Field::make('text', 'person', 'Name')->set_required()->set_width(50),
+            ])
+            ->set_header_template('<% if (rolle) { %><%- rolle %><% } %>'),
+
+        Field::make('media_gallery', 'galerie', 'Galerie (unter der Story)')
+            ->set_type('image'),
     ]);

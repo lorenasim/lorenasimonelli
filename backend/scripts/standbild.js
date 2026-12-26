@@ -13,7 +13,7 @@ document.addEventListener('click', async (event) => {
 
     const datei = await wp.media.attachment(videoId).fetch();
     video.src = datei.url + '#t=' + feld.value;
-    video.hidden = false;
+    video.style.display = 'block';
 
     // Carbon Fields merkt sich den Wert nur, wenn er wie eine Eingabe gesetzt wird
     const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
