@@ -6,9 +6,9 @@ use Carbon_Fields\Field;
 Container::make('post_meta', 'Projekt')
     ->where('post_type', '=', 'project')
     ->add_fields([
-        Field::make('image', 'image', 'Bild (für Projekte ohne Video)'),
+        Field::make('image', 'image', 'Bild'),
 
-        Field::make('file', 'video', 'Video (optional – wird auf der Projektseite per Klick abgespielt)')
+        Field::make('file', 'video', 'Video')
             ->set_type('video'),
 
         // Standbild: Video im Backend anhalten, die Sekunde wird übernommen (backend/scripts/standbild.js)

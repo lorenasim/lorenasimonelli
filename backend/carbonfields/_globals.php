@@ -5,8 +5,8 @@ use Carbon_Fields\Field;
 // -> Inhaltsfeld-Konfiguration der globalen Einstellungen des Themes
 Container::make('theme_options', 'Globales')
     ->add_fields([
-        Field::make('image', 'logo', 'Logo (hell, für Startseite über dem Video)')->set_required(),
-        Field::make('image', 'logo2', 'Logo dunkel (Footer & Projektseiten)'),
+        Field::make('image', 'logo', 'Logo')->set_required(),
+        Field::make('image', 'logo2', 'Logo dunkel'),
         Field::make('text', 'email', 'E-Mail-Adresse Kontakt'),
         Field::make('complex', 'socials', 'Socials')
             ->add_fields([
