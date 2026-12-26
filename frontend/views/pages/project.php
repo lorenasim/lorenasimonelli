@@ -15,7 +15,7 @@ $project = get_project_by_id(get_the_ID());
                 <?php foreach ($project['credits'] as $credit) : ?>
                     <div class="credit">
                         <dt><?= $credit['rolle'] ?></dt>
-                        <dd><?= $credit['person'] ?></dd>
+                        <dd><?= nl2br($credit['person']) ?></dd>
                     </div>
                 <?php endforeach; ?>
             </dl>

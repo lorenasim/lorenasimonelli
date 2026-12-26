@@ -35,7 +35,7 @@ Container::make('post_meta', 'Projekt')
         Field::make('complex', 'credits', 'Credits')
             ->add_fields([
                 Field::make('text', 'rolle', 'Rolle')->set_required()->set_width(50),
-                Field::make('text', 'person', 'Name')->set_required()->set_width(50),
+                Field::make('textarea', 'person', 'Name')->set_rows(2)->set_required()->set_width(50),
             ])
             ->set_header_template('<% if (rolle) { %><%- rolle %><% } %>'),
 

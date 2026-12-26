@@ -406,6 +406,7 @@ video {
     width: min(440px, 100%);
     justify-self: end;
     font-size: clamp(13px, 1.25vw, 16px);
+    letter-spacing: -0.04em;
 }
 
 [data-page="project"] .credit {
@@ -439,6 +440,7 @@ video {
     margin-top: clamp(60px, 9vw, 120px);
     padding: 0 20% clamp(40px, 6.25vw, 80px);
     text-align: center;
+    letter-spacing: -0.04em;
 }
 
 [data-page="project"] .project-content p + p {
