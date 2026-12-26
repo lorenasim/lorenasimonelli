@@ -403,7 +403,7 @@ video {
 
 /* Credits: Rolle links, Name rechts */
 [data-page="project"] .credits {
-    width: min(440px, 100%);
+    width: calc(25vw + 85px);   /* beginnt in der Mitte zwischen Logo und «Work.» */
     justify-self: end;
     font-size: clamp(13px, 1.25vw, 16px);
     letter-spacing: -0.04em;
