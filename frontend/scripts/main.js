@@ -69,5 +69,28 @@ function initProjectPlayer() {
     });
 }
 
+/* ==========================================
+   PROJEKTSEITE: Galeriebilder per Klick vergrössern
+   ========================================== */
+function initLightbox() {
+    const lightbox = document.querySelector('.lightbox');
+    if (!lightbox) return;
+
+    const image = lightbox.querySelector('img');
+
+    document.querySelectorAll('.project-gallery a').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            image.src = link.href;
+            image.alt = link.querySelector('img').alt;
+            lightbox.showModal();
+        });
+    });
+
+    // Klick irgendwohin schliesst die Ansicht (Esc funktioniert automatisch)
+    lightbox.addEventListener('click', () => lightbox.close());
+}
+
 initHeroClips();
 initProjectPlayer();
+initLightbox();

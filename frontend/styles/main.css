@@ -432,11 +432,13 @@ video {
 }
 
 [data-page="project"] .project-content {
-    display: grid;
-    grid-template-columns: 110fr 470fr 281fr 307fr 112fr;
-    row-gap: clamp(48px, 6vw, 80px);
     margin-top: clamp(60px, 9vw, 120px);
-    padding-bottom: clamp(40px, 6.25vw, 80px);
+    padding: 0 20% clamp(40px, 6.25vw, 80px);
+    text-align: center;
+}
+
+[data-page="project"] .project-content p + p {
+    margin-top: 1em;
 }
 
 /* Projektseite: Footer rückt näher an den Text */
@@ -447,26 +449,6 @@ video {
 
 .single-project [data-layout="footer"] .footer-center {
     margin: 0;
-}
-
-[data-page="project"] .block--story {
-    grid-column: 2 / 4;
-}
-
-[data-page="project"] .block h3 {
-    font-size: var(--fs-m);
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-[data-page="project"] .block p {
-    font-size: var(--fs-text);
-    font-weight: 300;
-    line-height: 1.5;
-}
-
-[data-page="project"] .block p + p {
-    margin-top: 1em;
 }
 
 /* Galerie: immer zwei gleich grosse Bilder nebeneinander */
@@ -481,6 +463,38 @@ video {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+}
+
+/* Grossansicht der Galeriebilder */
+[data-page="project"] .lightbox {
+    margin: auto;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: none;
+    cursor: zoom-out;
+}
+
+[data-page="project"] .lightbox::backdrop {
+    background: rgba(38, 38, 38, 0.9);
+}
+
+[data-page="project"] .lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+}
+
+[data-page="project"] .lightbox button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: var(--color-accent);
+    color: var(--color-black);
+    font-size: 24px;
+    cursor: pointer;
 }
 
 /* ==========================================
@@ -712,13 +726,8 @@ video {
     }
 
     [data-page="project"] .project-content {
-        grid-template-columns: 1fr;
         padding-left: var(--gap-around);
         padding-right: var(--gap-around);
-    }
-
-    [data-page="project"] .block--story {
-        grid-column: 1;
     }
 
     /* Galerie: Bilder untereinander */

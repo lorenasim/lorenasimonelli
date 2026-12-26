@@ -43,19 +43,22 @@ $project = get_project_by_id(get_the_ID());
     <h2 class="behind-title">Behind the project.</h2>
 
     <div class="project-content">
-        <?php if ($project['text_story']) : ?>
-            <div class="block block--story">
-                <h3>Story.</h3>
-                <?= wpautop($project['text_story']) ?>
-            </div>
-        <?php endif; ?>
+        <?= wpautop($project['text_story']) ?>
     </div>
 
     <?php if ($project['galerie']) : ?>
         <div class="project-gallery">
             <?php foreach ($project['galerie'] as $image) : ?>
-                <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>">
+                <a href="<?= $image['src_gross'] ?>">
+                    <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>">
+                </a>
             <?php endforeach; ?>
         </div>
+
+        <!-- Grossansicht, öffnet sich beim Klick auf ein Bild -->
+        <dialog class="lightbox">
+            <img src="" alt="">
+            <button type="button" aria-label="Schliessen">×</button>
+        </dialog>
     <?php endif; ?>
 </main>

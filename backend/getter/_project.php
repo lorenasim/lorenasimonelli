@@ -17,7 +17,9 @@ function get_project_by_id(int $id): array {
     $text_story = carbon_get_post_meta($id, 'text_story');
     $credits = carbon_get_post_meta($id, 'credits') ?: [];
     $galerie = array_map(function ($image_id) {
-        return get_media_by_id($image_id, 'large');
+        $image = get_media_by_id($image_id, 'large');
+        $image['src_gross'] = get_media_by_id($image_id, 'xl')['src'];
+        return $image;
     }, carbon_get_post_meta($id, 'galerie') ?: []);
     $link = get_permalink($id);
     
