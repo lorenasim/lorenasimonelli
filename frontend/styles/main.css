@@ -335,6 +335,10 @@ video {
 /* ==========================================
    PROJEKTSEITE
    ========================================== */
+[data-page="project"] {
+    padding-bottom: clamp(60px, 9vw, 120px);   /* Abstand zum Kontakt */
+}
+
 [data-page="project"] .project-hero .hero-media {
     width: 100%;
     aspect-ratio: 1282 / 729;
