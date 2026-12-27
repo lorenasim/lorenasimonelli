@@ -321,7 +321,8 @@ body:not(.home) [data-layout="header"] {
 [data-module="about"] .about-text {
     grid-column: 3;
     grid-row: 1;
-    font-size: var(--fs-m);
+    font-size: clamp(16px, 1.6vw, 24px);
+    letter-spacing: -0.04em;
     font-weight: 300;
     line-height: 1.5;
 }
