@@ -1,5 +1,8 @@
 <?php
 $data = $args['data'] ?? [];
+
+// Nur Kategorien anzeigen, zu denen es Projekte gibt
+$kategorien = wp_get_object_terms($data['selection'], 'kategorie');
 ?>
 
 <section data-module="overview_projects" id="work">
@@ -11,9 +14,14 @@ $data = $args['data'] ?? [];
     </div>
 
     <div class="content">
-        <div class="text">
-            <?= wpautop($data['text']) ?>
-        </div>
+        <?php if ($kategorien) : ?>
+            <div class="filter">
+                <button type="button" class="active" data-filter="">All</button>
+                <?php foreach ($kategorien as $kategorie) : ?>
+                    <button type="button" data-filter="<?= $kategorie->slug ?>"><?= $kategorie->name ?></button>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
         <div class="projects">
             <?php foreach ($data['selection'] as $project_id) : ?>

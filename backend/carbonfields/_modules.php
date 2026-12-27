@@ -39,7 +39,6 @@ Container::make('post_meta', 'Module')
             ->add_fields('overview_projects', 'Übersicht Projekte', [
                 Field::make('image', 'title_section', 'Titel')->set_required(),
                 Field::make('text', 'subline', 'Subline (z. B. «Selected.»)'),
-                Field::make('rich_text', 'text', 'Text / Kategorien')->set_required(),
                 Field::make('association', 'selection', 'Auswahl Projekte')
                 ->set_types([
                         [

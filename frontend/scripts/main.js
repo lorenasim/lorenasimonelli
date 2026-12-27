@@ -91,6 +91,28 @@ function initLightbox() {
     lightbox.addEventListener('click', () => lightbox.close());
 }
 
+/* ==========================================
+   STARTSEITE: Projekte nach Kategorie filtern
+   ========================================== */
+function initProjectFilter() {
+    const projects = document.querySelector('.projects');
+    const buttons = document.querySelectorAll('.filter button');
+    if (!projects) return;
+
+    const links = [...projects.children];
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+
+            // Nur passende Projekte einsetzen, damit das versetzte Raster stimmt
+            projects.replaceChildren(...links.filter((link) => !filter || link.dataset.kategorien.split(' ').includes(filter)));
+            buttons.forEach((other) => other.classList.toggle('active', other === button));
+        });
+    });
+}
+
 initHeroClips();
 initProjectPlayer();
 initLightbox();
+initProjectFilter();
