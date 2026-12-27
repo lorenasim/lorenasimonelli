@@ -111,8 +111,8 @@ video {
     color: var(--color-hover);
 }
 
-/* Projektseite: Header liegt auf hellem Grund, nicht über einem Video */
-.single-project [data-layout="header"] {
+/* Alle Seiten ausser Startseite: Header liegt auf hellem Grund, nicht über einem Video */
+body:not(.home) [data-layout="header"] {
     position: relative;
     color: var(--color-black);
     padding-bottom: clamp(24px, 4.6vw, 59px);
@@ -619,15 +619,33 @@ video {
     padding: clamp(40px, 6vw, 80px) var(--gap-around);
 }
 
+[data-module="text"] {
+    font-size: clamp(16px, 1.4vw, 18px);
+    letter-spacing: -0.04em;
+}
+
 [data-module="text"] h2 {
-    font-size: var(--fs-l);
-    font-weight: 600;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 0.5em;
+}
+
+[data-module="text"] h3 {
+    margin: 2em 0 0.4em;
+    font-size: clamp(18px, 1.7vw, 22px);
 }
 
 [data-module="text"] p {
     max-width: 60ch;
+    line-height: 1.6;
+}
+
+[data-module="text"] p + p {
+    margin-top: 1em;
+}
+
+[data-module="text"] a {
+    text-decoration: underline;
 }
 
 [data-module="images"] .gallery {

@@ -1,7 +1,7 @@
 <?php
 $menu = get_menu_by_slug('main');
-// Auf Projektseiten liegt der Header auf hellem Hintergrund → dunkles Logo verwenden
-$logo = is_singular('project') ? (get_globals_logo2() ?: get_globals_logo()) : get_globals_logo();
+// Ausser auf der Startseite liegt der Header auf hellem Hintergrund → dunkles Logo verwenden
+$logo = !is_front_page() ? (get_globals_logo2() ?: get_globals_logo()) : get_globals_logo();
 ?>
 
 <header data-layout="header">
