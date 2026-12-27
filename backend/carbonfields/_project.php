@@ -39,6 +39,6 @@ Container::make('post_meta', 'Projekt')
             ])
             ->set_header_template('<% if (rolle) { %><%- rolle %><% } %>'),
 
-        Field::make('media_gallery', 'galerie', 'Galerie (unter der Story)')
+        Field::make('media_gallery', 'galerie', 'Galerie')
             ->set_type('image'),
     ]);
