@@ -313,9 +313,7 @@ body:not(.home) [data-layout="header"] {
 [data-module="about"] .image {
     grid-column: 1;
     grid-row: 1 / 3;
-    width: 100%;
-    aspect-ratio: 359 / 501;
-    object-fit: cover;
+    width: clamp(190px, 12.8vw, 250px);   /* freigestelltes Bild (PNG) */
 }
 
 [data-module="about"] .about-text {
@@ -752,7 +750,7 @@ body:not(.home) [data-layout="header"] {
 
     [data-module="about"] .image {
         grid-row: auto;
-        width: 75%;
+        width: 45%;
     }
 
     [data-module="about"] .heading {
