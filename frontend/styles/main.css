@@ -603,6 +603,14 @@ body:not(.home) [data-layout="header"] {
     text-align: right;
 }
 
+[data-layout="footer"] .copyright {
+    margin-top: 8px;
+    font-size: clamp(12px, 1.1vw, 14px);
+    letter-spacing: -0.04em;
+    text-align: right;
+    white-space: nowrap;
+}
+
 /* ==========================================
    WEITERE MODULE (Text, Bilder, Video)
    ========================================== */
@@ -796,6 +804,10 @@ body:not(.home) [data-layout="header"] {
 
     [data-layout="footer"] .footer-bottom .nav {
         align-items: flex-start;
+        text-align: left;
+    }
+
+    [data-layout="footer"] .copyright {
         text-align: left;
     }
 }

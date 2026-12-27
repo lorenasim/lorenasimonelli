@@ -42,6 +42,7 @@ $socials = get_globals_socials();
                     </li>
                 <?php endforeach; ?>
             </ul>
+            <p class="copyright">© <?= date('Y') ?> All Rights Reserved</p>
         </nav>
     </div>
 </footer>
