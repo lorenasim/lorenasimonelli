@@ -16,9 +16,9 @@ $kategorien = wp_get_object_terms($data['selection'], 'kategorie');
     <div class="content">
         <?php if ($kategorien) : ?>
             <div class="filter">
-                <button type="button" class="active" data-filter="">All</button>
+                <button type="button" class="active" data-filter="">Alle.</button>
                 <?php foreach ($kategorien as $kategorie) : ?>
-                    <button type="button" data-filter="<?= $kategorie->slug ?>"><?= $kategorie->name ?></button>
+                    <button type="button" data-filter="<?= $kategorie->slug ?>"><?= with_dot($kategorie->name) ?></button>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
