@@ -180,15 +180,13 @@ video {
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     justify-self: start;
     align-self: start;
     margin-top: clamp(40px, 4.8vw, 61px);
-    margin-left: -6px;
 }
 
 [data-module="overview_projects"] .filter button {
-    padding: 2px 6px;
+    padding: 0;
     border: 0;
     background: none;
     color: inherit;
@@ -206,8 +204,7 @@ video {
 }
 
 [data-module="overview_projects"] .filter button.active {
-    background: var(--color-hover);
-    color: var(--color-accent);
+    color: var(--color-hover);
 }
 
 /*
@@ -678,7 +675,7 @@ video {
     [data-module="overview_projects"] .filter {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: 4px 16px;
         margin-top: 24px;
         margin-bottom: 40px;
     }
