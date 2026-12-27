@@ -191,7 +191,7 @@ video {
     background: none;
     color: inherit;
     font: inherit;
-    font-size: var(--fs-l);
+    font-size: clamp(20px, 2.5vw, 32px);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: inherit;
@@ -305,7 +305,9 @@ video {
     /* Figma: Bild 359 | Abstand 50 | Text 751 */
     grid-template-columns: 359fr 50fr 751fr;
     grid-template-rows: auto auto;
-    padding: clamp(48px, 6.4vw, 82px) var(--gap-around) clamp(80px, 12vw, 160px);
+    padding: clamp(48px, 6.4vw, 82px) var(--gap-around);
+    /* Gleicher Abstand wie zwischen Work und About, 6.2vw für den herausragenden Schriftzug */
+    margin-bottom: calc(clamp(120px, 18vw, 260px) + min(6.2vw, 80px));
 }
 
 [data-module="about"] .image {
@@ -721,6 +723,7 @@ video {
     [data-module="about"] {
         grid-template-columns: 1fr;
         gap: 24px;
+        margin-bottom: clamp(120px, 18vw, 260px);
     }
 
     [data-module="about"] .image {
