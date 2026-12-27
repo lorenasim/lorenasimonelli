@@ -149,7 +149,7 @@ video {
    WORK (Übersicht Projekte)
    ========================================== */
 [data-module="overview_projects"] {
-    padding: clamp(48px, 6.8vw, 87px) var(--gap-work) clamp(80px, 12vw, 160px);
+    padding: clamp(48px, 6.8vw, 87px) var(--gap-work) clamp(120px, 18vw, 260px);
 }
 
 [data-module="overview_projects"] .title_section {
