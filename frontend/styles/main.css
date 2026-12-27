@@ -205,6 +205,7 @@ video {
 
 [data-module="overview_projects"] .filter button.active {
     color: var(--color-hover);
+    font-weight: 700;
 }
 
 /*
