@@ -628,6 +628,12 @@ body:not(.home) [data-layout="header"] {
     font-size: clamp(36px, 5vw, 64px);
     font-weight: 700;
     line-height: 1.2;
+    text-align: center;
+}
+
+[data-module="text"] div {
+    max-width: 60ch;
+    margin: 0 auto;
 }
 
 [data-module="text"] h3 {
