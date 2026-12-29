@@ -32,6 +32,8 @@ Mittelpunkt stehen: Darum startet die Seite direkt mit Ausschnitten aus
 meinen Videos und ist sonst schlicht gehalten. Das Design habe ich zuerst
 in Figma entworfen und danach als eigenes WordPress-Theme umgesetzt.
 
+Das Portfolio dient zur Veranschaulichung meiner Skills; zur Gewinnung von neuen Projekten oder Bewerbung offener Stellen.
+
 ## Funktionen
 
 - Hero mit mehreren Videoausschnitten, die automatisch wechseln
@@ -46,14 +48,28 @@ in Figma entworfen und danach als eigenes WordPress-Theme umgesetzt.
 - PHP, HTML, CSS und JavaScript
 - Carbon Fields für die Inhaltsfelder im CMS
 
-## Aufbau
+## Herausforderungen
 
-- `backend`: Inhaltstyp «Projekt», Kategorien, Felder und Menüs
-- `frontend`: Vorlagen, Styles, Skripte und Schriften
-- `manuals`: Anleitungen aus dem Starter-Theme
+- **Video im Hero auf dem Handy:** Die Videos sind im Querformat, der
+  Bildschirm ist hoch. Dadurch wurden Gesichter angeschnitten. Auf dem Handy
+  ist der Hero darum jetzt quadratisch.
+- **Urheberrecht:** Bei einem Projekt musste ich den Ton entfernen, weil die
+  Musik nicht lizenzfrei war. Beim nächsten Mal kläre ich das vor dem Schnitt.
+- **Projektseiten für verschiedene Arbeiten:** Videos und Designprojekte
+  brauchen unterschiedliche Inhalte. Die Projektseite musste für beides
+  funktionieren, zum Beispiel mit Credits für mehrere Personen und einer Galerie.
+- **Vom Figma-Entwurf zur Website:** Grössen und Abstände wirkten im Browser
+  anders als im Entwurf. Logo, Schriften und Abstände habe ich deshalb in
+  mehreren Runden angepasst.
+  
+## Hilfsmittel
+
+
+- **Videos im Hero:** Mehrere Ausschnitte sollten automatisch wechseln und weich überblenden. Auf dem Handy lud der Hero zuerst schlecht, und weil die Videos im Querformat sind, wurden Gesichter angeschnitten. Darum ist er dort jetzt quadratisch.
+- **Standbild:** Die Projektvideos hatten in der Übersicht kein passendes Vorschaubild. Jetzt kann ich das Video im CMS an der gewünschten Stelle anhalten und dieses Bild übernehmen.
+- **Einfache Bedienung im CMS:** Ich musste entscheiden, was sich im CMS ändern lässt und was fix bleibt. Projekte, Credits und Kategorien kann ich selbst erfassen, der Titel «Behind the project.» ist zum Beispiel fix.
+- **Urheberrecht:** Bei einem Projekt musste ich den Ton entfernen, weil die Musik nicht lizenzfrei war. Auch bei Bildern musste ich klären, welche ich verwenden darf.
 
 ## Hilfsmittel
 
-Beim Programmieren habe ich mit Claude (KI) gearbeitet: Ein grosser Teil des
-Codes ist so entstanden, nach meinem Design und meinen Vorgaben. Auch beim
-Formulieren einzelner Texte hat mir Claude geholfen.
+WordPress und das Starter-Theme habe ich anhand der Begleitvideos aufgesetzt und erste Teile wie Header, Footer und Module damit umgesetzt. Danach habe ich KI (Claude) zu Hilfe genommen. Sie hat  zum Beispiel für die Projektseiten, den Projektfilter und die Handy-Ansicht umgesetzt. Die Ergebnisse habe ich geprüft und in mehreren Runden anpassen lassen. 
