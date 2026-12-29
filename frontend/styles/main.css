@@ -733,7 +733,8 @@ body:not(.home) [data-layout="header"] {
     }
 
     [data-module="hero_front"] {
-        height: 85dvh;
+        height: auto;
+        aspect-ratio: 1;
     }
 
     /* Projekte untereinander, alle gleich breit */
